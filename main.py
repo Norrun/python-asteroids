@@ -35,10 +35,17 @@ def main():
         # input handeling/updating
         updatable.update(dt)
 
+        # Collisions
         for asteroid in asteorids:
             if asteroid.colliding(player):
                 print("Game over!")
                 return
+            for shot in shots:
+                if asteroid.colliding(shot):
+                    asteroid.kill()
+                    shot.kill()
+        
+        
         # rendering
         screen.fill((0,0,0))
         for d in drawable:
